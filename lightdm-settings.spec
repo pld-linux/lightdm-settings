@@ -2,7 +2,7 @@ Summary:	A configuration tool for the LightDM display manager
 Summary(pl.UTF-8):	Narzędzie konfiguracyjne dla zarządcy sesji graficznych LightDM
 Name:		lightdm-settings
 Version:	2.1.3
-Release:	1
+Release:	2
 License:	GPL v3
 Group:		X11/Applications
 #Source0Download: https://github.com/linuxmint/lightdm-settings/tags
@@ -41,6 +41,9 @@ rm -rf $RPM_BUILD_ROOT
 install -d $RPM_BUILD_ROOT
 
 cp -pr usr $RPM_BUILD_ROOT
+
+# not supported by glibc (as of 2.44)
+%{__rm} -r $RPM_BUILD_ROOT%{_localedir}/{ie,nap,sn}
 
 %find_lang %{name}
 
